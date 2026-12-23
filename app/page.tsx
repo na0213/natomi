@@ -100,7 +100,6 @@ export default function Home() {
         <WorksHako />
         <AboutSection />
         <SkillsSection />
-        {/* れんらく（ContactSection）は一旦非表示 */}
       </main>
       <ScrollToTop />
       <Footer order={ORDER} />
