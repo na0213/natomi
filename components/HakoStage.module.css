@@ -1,0 +1,129 @@
+/* 箱庭を並べる台 */
+
+.stage {
+  position: relative;
+  max-width: 1152px;
+  margin: 0 auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 開いているあいだは、横になぞると回る（縦のスクロールはそのまま） */
+.busy { cursor: grab; touch-action: pan-y; }
+.busy:active { cursor: grabbing; }
+
+/* 箱庭と説明は .stage を基準に広がるので、li には position をつけない */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 352px;
+  gap: 28px 16px;
+}
+.grid li {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hako {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity .35s ease;
+}
+.on .hako { z-index: 3; }
+.busy li:not(.on) .hako { opacity: .22; }
+
+.name {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #243033;
+  transition: opacity .25s ease;
+}
+.name button {
+  border-radius: 8px;
+  padding: 4px 10px;
+  text-align: center;
+}
+.note {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: .1em;
+  color: #087f86;
+}
+.name button:focus-visible { outline: 3px solid #066168; outline-offset: 2px; }
+.busy .name { opacity: .22; }
+.busy .on .name { opacity: 0; }
+
+/* 詳細：いまのカードと同じ、手描きの枠とパステルのずらし影 */
+.card {
+  position: absolute;
+  z-index: 4;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(16px) rotate(-.8deg);
+  transition: opacity .18s ease, transform .3s ease, visibility 0s .3s;
+}
+.on .card {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity .3s ease .16s, transform .55s cubic-bezier(.34, 1.56, .64, 1) .16s, visibility 0s;
+}
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: var(--pastel);
+  transform: translate(6px, 7px);
+}
+.paper {
+  position: relative;
+  border-radius: 16px;
+  background: #fff;
+}
+.border {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.border path {
+  fill: none;
+  stroke: #685040;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.on .border path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .9s ease .2s;
+}
+
+@media (max-width: 1023px) {
+  .grid { grid-auto-rows: 300px; }
+}
+@media (max-width: 767px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 226px; gap: 18px 6px; }
+  .name { font-size: 14px; }
+  .name button { padding: 4px 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hako, .name, .card, .on .card, .on .border path { transition: none; }
+}

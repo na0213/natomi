@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import { InkBorder } from './skillArt';
 import styles from './WorkCard.module.css';
 
 /** 重ねて見せる、実際のページ（画面）。label はそのサイト／アプリの中にある言葉 */
@@ -28,7 +29,9 @@ export type WorkCardItem = {
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-export default function WorkCard({ work }: { work: WorkCardItem }) {
+/** ink：手描きの枠で見せるときの、揺れの種（省略時はいつもの見た目） */
+export default function WorkCard({ work, ink }: { work: WorkCardItem; ink?: number }) {
+  const drawn = ink !== undefined;
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
@@ -147,7 +150,7 @@ export default function WorkCard({ work }: { work: WorkCardItem }) {
   const squarish = work.ratio >= 0.8 && work.ratio < 1.25;
   const stackStyle = {
     '--ratio': work.ratio,
-    '--limit': isVideo ? 0.74 : 1,
+    '--limit': isVideo ? (drawn ? 0.95 : 0.74) : 1,
     '--ox': tall ? '-9%' : squarish ? '-11%' : '-14%',
     '--os': tall ? 0.8 : squarish ? 0.63 : 0.67,
     '--rad': work.phone ? '22px' : '8px',
@@ -183,13 +186,16 @@ export default function WorkCard({ work }: { work: WorkCardItem }) {
         if (layers && e.currentTarget.matches(':focus-visible')) setOpen(true);
       }}
       onBlur={() => setOpen(false)}
-      className="group overflow-hidden bg-[#eceeee] transition hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3be7ed]/70"
+      className={drawn
+        ? styles.inkCard
+        : 'group overflow-hidden bg-[#eceeee] transition hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3be7ed]/70'}
     >
+      {drawn && <InkBorder className={styles.inkFrame} seed={ink} />}
       <div
         ref={rootRef}
         data-open={open ? '1' : '0'}
         data-ready="0"
-        className={`${styles.root} relative aspect-square overflow-hidden bg-[#eceeee]`}
+        className={`${styles.root} ${drawn ? styles.inkRoot : 'relative aspect-square overflow-hidden bg-[#eceeee]'}`}
       >
         <div className={styles.stage}>
           <div ref={stackRef} className={styles.stack} style={stackStyle}>
@@ -242,13 +248,15 @@ export default function WorkCard({ work }: { work: WorkCardItem }) {
           </>
         )}
 
-        <span className="absolute left-5 top-5 z-10 bg-white/92 px-4 py-2 text-xs font-bold tracking-[0.12em] text-[#087f86] shadow-sm">
+        <span className={drawn
+          ? styles.inkCategory
+          : 'absolute left-5 top-5 z-10 bg-white/92 px-4 py-2 text-xs font-bold tracking-[0.12em] text-[#087f86] shadow-sm'}>
           {work.category}
         </span>
       </div>
 
-      <div className="flex min-h-[148px] flex-col bg-[#eceeee] px-6 pb-6 pt-1 text-[#172225]">
-        <div className="mb-3 flex items-start justify-between gap-4">
+      <div className={drawn ? styles.inkBody : 'flex min-h-[148px] flex-col bg-[#eceeee] px-6 pb-6 pt-1 text-[#172225]'}>
+        <div className={`flex items-start justify-between gap-4 ${drawn ? '' : 'mb-3'}`}>
           <h3 className="text-xl font-semibold">{work.title}</h3>
           <ArrowUpRight className="h-5 w-5 shrink-0 text-[#08aeb8]" aria-hidden="true" />
         </div>

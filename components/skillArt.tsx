@@ -195,7 +195,7 @@ function seeded(seed: number) {
 }
 
 /** 角丸の長方形を、ほんの少し揺らして一周する滑らかなパスにする */
-function wobblyRect(w: number, h: number, r: number, seed: number) {
+export function wobblyRect(w: number, h: number, r: number, seed: number) {
   const rnd = seeded(seed);
   const j = () => (rnd() - 0.5) * 2.4;
   const pts: [number, number][] = [];
@@ -225,7 +225,7 @@ function wobblyRect(w: number, h: number, r: number, seed: number) {
 }
 
 /** 親要素いっぱいに、手描きの枠を引く */
-export function InkBorder({ seed }: { seed: number }) {
+export function InkBorder({ seed, className = styles.border }: { seed: number; className?: string }) {
   const ref = useRef<SVGSVGElement>(null);
   const [d, setD] = useState('');
   const [size, setSize] = useState<[number, number]>([0, 0]);
@@ -247,7 +247,7 @@ export function InkBorder({ seed }: { seed: number }) {
   }, [seed]);
 
   return (
-    <svg ref={ref} className={styles.border} width={size[0]} height={size[1]} viewBox={`0 0 ${size[0] || 1} ${size[1] || 1}`} aria-hidden="true">
+    <svg ref={ref} className={className} width={size[0]} height={size[1]} viewBox={`0 0 ${size[0] || 1} ${size[1] || 1}`} aria-hidden="true">
       {d && <path d={d} pathLength={1} />}
     </svg>
   );

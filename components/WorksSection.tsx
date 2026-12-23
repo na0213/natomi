@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import WorkCard, { type WorkCardItem } from './WorkCard';
 
-interface WorkItem {
+export interface WorkItem {
   id: string;
   title: string;
   description: string;
@@ -18,7 +18,7 @@ interface WorkItem {
   phone?: boolean;                   // スマホ画面
 }
 
-const works: WorkItem[] = [
+export const works: WorkItem[] = [
   {
     id: '1',
     title: 'FARM360',
@@ -100,7 +100,7 @@ const works: WorkItem[] = [
   },
 ];
 
-const filters = [
+export const filters = [
   { id: 'all', label: 'All' },
   { id: 'site', label: 'Web Site' },
   { id: 'app', label: 'Apps' },

@@ -11,7 +11,7 @@ export type RowInfo = {
 };
 
 type StrokeS = { pts: number[]; S: number[]; len: number; start: number; fix: boolean };
-type MotifS = {
+export type MotifS = {
   strokes: StrokeS[];
   total: number;
   box: [number, number, number, number];
@@ -21,13 +21,13 @@ type MotifS = {
 
 const NS = 'http://www.w3.org/2000/svg';
 const STEP = 2;
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a: number, b: number, v: number) => {
   const t = clamp((v - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
-const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-const easeOutBack = (t: number) => {
+export const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+export const easeOutBack = (t: number) => {
   const c1 = 1.70158;
   const c3 = c1 + 1;
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
@@ -37,7 +37,7 @@ const easeOutBack = (t: number) => {
 const wobble = (y: number) => 2.2 * Math.sin(y / 46 + 0.6) + 1.2 * Math.sin(y / 17 + 2.3) + 0.5 * Math.sin(y / 6.3);
 
 /* ---------- サンプリング ---------- */
-function sampleAll(): Record<MotifId, MotifS> {
+export function sampleMotifs<K extends string>(defs: Record<K, Motif>): Record<K, MotifS> {
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('width', '0');
   svg.setAttribute('height', '0');
@@ -46,9 +46,9 @@ function sampleAll(): Record<MotifId, MotifS> {
   svg.appendChild(meas);
   document.body.appendChild(svg);
 
-  const out = {} as Record<MotifId, MotifS>;
-  (Object.keys(MOTIFS) as MotifId[]).forEach((id, seed) => {
-    const m: Motif = MOTIFS[id];
+  const out = {} as Record<K, MotifS>;
+  (Object.keys(defs) as K[]).forEach((id, seed) => {
+    const m: Motif = defs[id];
     let total = 0;
     const strokes: StrokeS[] = m.strokes.map((d, si) => {
       meas.setAttribute('d', d);
@@ -112,7 +112,7 @@ function sampleAll(): Record<MotifId, MotifS> {
 }
 
 /* ---------- 描画部品 ---------- */
-function drawMotif(ctx: CanvasRenderingContext2D, m: MotifS, t: number, mirror: boolean, k: number) {
+export function drawMotif(ctx: CanvasRenderingContext2D, m: MotifS, t: number, mirror: boolean, k: number) {
   const L = m.total * t;
   const fa = smooth(0.78, 1, t);
   if (fa > 0) {
@@ -164,7 +164,7 @@ function drawMotif(ctx: CanvasRenderingContext2D, m: MotifS, t: number, mirror: 
   }
 }
 
-function drawFlower(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, side: 'L' | 'R') {
+export function drawFlower(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, side: 'L' | 'R') {
   const petal = side === 'L' ? PASTEL.pink : PASTEL.green;
   const edge = side === 'L' ? PASTEL.rose : '#b8e8c0';
   const R = 4.7 * s;
@@ -207,7 +207,7 @@ export function createInkTimeline(opts: {
 }): InkTimeline {
   const { canvas, ferret, reduce } = opts;
   const ctx = canvas.getContext('2d')!;
-  const motifs = sampleAll();
+  const motifs = sampleMotifs(MOTIFS);
 
   let W = 0;
   let H = 0;

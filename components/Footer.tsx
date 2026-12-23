@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 
-export default function Footer() {
+export default function Footer({ order = ['about', 'skills', 'works'] }: { order?: string[] }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -33,9 +33,13 @@ export default function Footer() {
           <div>
             <h3 className="text-sm md:text-base font-semibold mb-3 md:mb-4">Menu</h3>
             <ul className="space-y-2">
-              <li><a href="#about"  className="text-[#696969] hover:text-[#3be7ed] transition-colors">About</a></li>
-              <li><a href="#skills" className="text-[#696969] hover:text-[#3be7ed] transition-colors">Skills</a></li>
-              <li><a href="#works"  className="text-[#696969] hover:text-[#3be7ed] transition-colors">Works</a></li>
+              {order.map((id) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="text-[#696969] hover:text-[#3be7ed] transition-colors">
+                    {id.charAt(0).toUpperCase() + id.slice(1)}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

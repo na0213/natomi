@@ -1,7 +1,7 @@
 /* 年表の線画（手描き風のインク）。原点＝中央線への取り付け位置、x は外向き、y は下向き。 */
 
 export type MotifId = 'browser' | 'bubbles' | 'mountain' | 'sprout' | 'flask' | 'dolphin';
-export type Pastel = 'pink' | 'rose' | 'blue' | 'green' | 'yellow';
+export type Pastel = 'pink' | 'rose' | 'blue' | 'green' | 'yellow' | 'peach' | 'cream' | 'white';
 
 export type Motif = {
   strokes: string[];                       // 一筆ごとのパス
@@ -17,6 +17,9 @@ export const PASTEL: Record<Pastel, string> = {
   blue: '#b8e0f0',
   green: '#d0f0d0',
   yellow: '#f8e8a0',
+  peach: '#f8d9bd',
+  cream: '#fbf1d6',
+  white: '#ffffff',
 };
 
 const circ = (cx: number, cy: number, r: number) =>

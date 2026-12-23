@@ -152,6 +152,69 @@
 }
 .root[data-open='1'] .ferret { transform: translateY(0); }
 
+/* ---- 手描きの枠で見せるとき（ink） ---- */
+.inkCard {
+  position: relative;
+  display: block;
+  padding: 10px 10px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 5px 6px var(--pastel, #f8e8a0);
+  transition: box-shadow 0.25s;
+}
+@media (hover: hover) {
+  .inkCard:hover { box-shadow: 8px 10px var(--pastel, #f8e8a0); }
+}
+.inkFrame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: #685040;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.inkRoot {
+  position: relative;
+  aspect-ratio: 10 / 8.6;
+  overflow: hidden;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pastel, #f8e8a0) 30%, #fff);
+}
+.inkRoot .stack { --pad: 20px; }
+.inkRoot .label {
+  right: 8px;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.inkCategory {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 10;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: rgb(255 255 255 / 0.94);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #087f86;
+}
+.inkBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 6px 0;
+  color: #303b3c;
+}
+.inkBody p:last-child { padding-top: 4px; }
+
 @media (prefers-reduced-motion: reduce) {
   .stack,
   .plate,

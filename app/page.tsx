@@ -5,7 +5,7 @@ import Header from '@/components/Header';
 import TopSection from '@/components/TopSection';
 import AboutSection from '@/components/AboutSection';
 import SkillsSection from '@/components/SkillsSection';
-import WorksSection from '@/components/WorksSection';
+import WorksHako from '@/components/WorksHako';
 import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
 
@@ -95,7 +95,7 @@ export default function Home() {
         <TopSection />
         <AboutSection />
         <SkillsSection />
-        <WorksSection />
+        <WorksHako />
         {/* れんらく（ContactSection）は一旦非表示 */}
       </main>
       <ScrollToTop />

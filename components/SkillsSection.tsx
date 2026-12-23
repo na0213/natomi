@@ -9,74 +9,74 @@ import { COLORS, type ActorId } from './heroActors';
 type Tone = 'green' | 'yellow' | 'blue' | 'pink';
 
 // アイコン・のぞく動物・色（トップの住人と、サイトのお花アイコンの色）
-const TONES: Record<Tone, { back: string; flower: string }> = {
+export const TONES: Record<Tone, { back: string; flower: string }> = {
   green: { back: COLORS.green, flower: '/icons/green.png' },
   yellow: { back: COLORS.yellow, flower: '/icons/yellow.png' },
   blue: { back: COLORS.blue, flower: '/icons/blue.png' },
   pink: { back: COLORS.pink, flower: '/icons/pink.png' },
 };
 
+export const skills: {
+  id: string;
+  name: string;
+  art: SkillIconId;
+  actor: ActorId;
+  tone: Tone;
+  description: string;
+}[] = [
+  {
+    id: 'web',
+    name: 'Web開発',
+    art: 'web',
+    actor: 'cat',
+    tone: 'green',
+    description: 'HTML/CSS、JavaScript、React / Next.js、PHP / Laravelで、見た目と使いやすさを両立したサイト・アプリづくり。',
+  },
+  {
+    id: 'aws',
+    name: 'AWS / サーバレス',
+    art: 'aws',
+    actor: 'whale',
+    tone: 'blue',
+    description: 'Lambda / CloudFront / Route 53 / API Gateway / S3を用いたサーバレス構成、EC2での簡易構築など。',
+  },
+  {
+    id: 'genai',
+    name: '生成AI活用',
+    art: 'genai',
+    actor: 'penguin',
+    tone: 'pink',
+    description: 'Codex・Claude・Geminiなどを使い分け、開発や文章・画像・動画制作、制作フローの効率化に活用。',
+  },
+  {
+    id: 'writing',
+    name: '取材・ライティング',
+    art: 'writing',
+    actor: 'sloth',
+    tone: 'yellow',
+    description: 'インタビュー記事や広報コンテンツの執筆。取材から構成・原稿作成まで担当。',
+  },
+  {
+    id: 'quality',
+    name: '品質管理',
+    art: 'quality',
+    actor: 'dog',
+    tone: 'green',
+    description: '化粧品・健康食品・日用品メーカーでの品質管理。景表法など、表示に関わるルールの基礎も学習。',
+  },
+  {
+    id: 'logistics',
+    name: '受発注・物流管理',
+    art: 'logistics',
+    actor: 'dolphin',
+    tone: 'blue',
+    description: '化粧品・健康食品・日用品の受発注と、物流の管理・改善。',
+  },
+];
+
 export default function SkillsSection() {
   const headRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  const skills: {
-    id: string;
-    name: string;
-    art: SkillIconId;
-    actor: ActorId;
-    tone: Tone;
-    description: string;
-  }[] = [
-    {
-      id: 'web',
-      name: 'Web開発',
-      art: 'web',
-      actor: 'cat',
-      tone: 'green',
-      description: 'HTML/CSS、JavaScript、React / Next.js、PHP / Laravelで、見た目と使いやすさを両立したサイト・アプリづくり。',
-    },
-    {
-      id: 'aws',
-      name: 'AWS / サーバレス',
-      art: 'aws',
-      actor: 'whale',
-      tone: 'blue',
-      description: 'Lambda / CloudFront / Route 53 / API Gateway / S3を用いたサーバレス構成、EC2での簡易構築など。',
-    },
-    {
-      id: 'genai',
-      name: '生成AI活用',
-      art: 'genai',
-      actor: 'penguin',
-      tone: 'pink',
-      description: 'Codex・Claude・Geminiなどを使い分け、開発や文章・画像・動画制作、制作フローの効率化に活用。',
-    },
-    {
-      id: 'writing',
-      name: '取材・ライティング',
-      art: 'writing',
-      actor: 'sloth',
-      tone: 'yellow',
-      description: 'インタビュー記事や広報コンテンツの執筆。取材から構成・原稿作成まで担当。',
-    },
-    {
-      id: 'quality',
-      name: '品質管理',
-      art: 'quality',
-      actor: 'dog',
-      tone: 'green',
-      description: '化粧品・健康食品・日用品メーカーでの品質管理。景表法など、表示に関わるルールの基礎も学習。',
-    },
-    {
-      id: 'logistics',
-      name: '受発注・物流管理',
-      art: 'logistics',
-      actor: 'dolphin',
-      tone: 'blue',
-      description: '化粧品・健康食品・日用品の受発注と、物流の管理・改善。',
-    },
-  ];
 
   // 画面に入ったら、線が引かれはじめる（一度だけ）
   useEffect(() => {
