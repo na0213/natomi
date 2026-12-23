@@ -62,7 +62,7 @@ export async function POST(req: Request) {
       },
       from: process.env.MAIL_FROM,       // 表示上のFrom（Gmailアドレス推奨）
       to: process.env.MAIL_TO,           // 受信先（自分）
-      replyTo: `${name} <${email}>`,     // 返信先を送り主に
+      replyTo: { name, address: email }, // 返信先を送り主に（文字列で組むと、名前に@や<>があるとき返信先が消える）
       subject: `お問い合わせ: ${name} さんより`,
       text: `お名前: ${name}\nメール: ${email}\n\n${message}`,
       html: `
