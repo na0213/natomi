@@ -9,6 +9,9 @@ import WorksHako from '@/components/WorksHako';
 import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
 
+/** セクションの並び。ヘッダーとフッターのメニューも、これに合わせる */
+const ORDER = ['works', 'about', 'skills'];
+
 export default function Home() {
   const [activeSection, setActiveSection] = useState('top');
 
@@ -24,7 +27,7 @@ export default function Home() {
     }
 
     const handleScroll = () => {
-      const sections = ['top', 'about', 'skills', 'works'];
+      const sections = ['top', ...ORDER];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -89,17 +92,18 @@ export default function Home() {
       <Header 
         activeSection={activeSection} 
         onNavigate={scrollToSection}
+        order={ORDER}
       />
       
       <main>
         <TopSection />
+        <WorksHako />
         <AboutSection />
         <SkillsSection />
-        <WorksHako />
         {/* れんらく（ContactSection）は一旦非表示 */}
       </main>
       <ScrollToTop />
-      <Footer />
+      <Footer order={ORDER} />
     </div>
   );
 }
