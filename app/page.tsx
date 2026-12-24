@@ -5,7 +5,7 @@ import Header from '@/components/Header';
 import TopSection from '@/components/TopSection';
 import AboutSection from '@/components/AboutSection';
 import SkillsSection from '@/components/SkillsSection';
-import WorksHako from '@/components/WorksHako';
+import WorksSea from '@/components/WorksSea';
 import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
 
@@ -97,11 +97,12 @@ export default function Home() {
       
       <main>
         <TopSection />
-        <WorksHako />
+        <WorksSea />
         <AboutSection />
         <SkillsSection />
       </main>
-      <ScrollToTop />
+      {/* 「つくったもの」では、海の右下の札に重なるので出さない */}
+      {activeSection !== 'works' && <ScrollToTop />}
       <Footer order={ORDER} />
     </div>
   );

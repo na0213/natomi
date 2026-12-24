@@ -1,0 +1,129 @@
+/* 箱庭の上に浮かぶ、作品の画面。親（リンク）に data-on がつくと、3つの層に分かれる。
+   大きさと位置（--k / --cy / --open-y）は、並べる側の WorksSea（seaPlan.ts） で決める */
+
+.float {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: var(--p);
+  aspect-ratio: var(--ratio);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(var(--k));
+  transition: transform .8s cubic-bezier(.2, .85, .25, 1), top .6s cubic-bezier(.2, .85, .25, 1), opacity .3s ease;
+}
+[data-on='1'] > .float {
+  top: var(--open-y);
+  transform: translate(calc(-50% - 34px), -50%) scale(1);
+}
+
+.bob {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  perspective-origin: 50% 30%;
+  animation: bob 4.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--j) * -1.7s);
+}
+[data-on='1'] > .float .bob { animation-play-state: paused; }
+@keyframes bob {
+  from { transform: translateY(-5px) rotate(-.7deg); }
+  to { transform: translateY(5px) rotate(.7deg); }
+}
+
+.stack {
+  --px: 0;
+  --py: 0;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .95s cubic-bezier(.2, .85, .25, 1);
+}
+[data-on='1'] > .float .stack {
+  transform: rotateX(calc(57deg - var(--py) * 3deg)) rotateZ(calc(-33deg + var(--px) * 4deg));
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: calc(3px / var(--k)) solid #fffdf8;
+  border-radius: calc(var(--rad) / var(--k));
+  background: #fffdf8;
+  box-shadow: 0 6px 14px -4px rgb(106 85 94 / .34);
+  transition: transform .95s cubic-bezier(.2, .85, .25, 1), border .6s ease, box-shadow .6s ease;
+}
+[data-on='1'] > .float .plate {
+  border-width: 3px;
+  border-radius: var(--rad);
+  box-shadow: 0 16px 24px -10px rgb(106 85 94 / .42);
+}
+.plate :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 閉じているときは、少しずつずれた3枚の重なり */
+.mid { transform: translate(calc(5px / var(--k)), calc(5px / var(--k))); }
+.bottom { transform: translate(calc(10px / var(--k)), calc(10px / var(--k))); }
+[data-on='1'] > .float .top { transform: translateZ(88px); }
+[data-on='1'] > .float .mid { transform: translateZ(0); transition-delay: .04s; }
+[data-on='1'] > .float .bottom { transform: translateZ(-88px); transition-delay: .08s; }
+
+.pin {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.leaders {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.leaders line { stroke: #8d7a72; stroke-width: 1.2; stroke-dasharray: 2 3; }
+.leaders circle { fill: #fff; stroke: #8d7a72; stroke-width: 1.4; opacity: 0; transition: opacity .2s; }
+[data-ready='1'] > .leaders { opacity: 1; }
+
+.label {
+  position: absolute;
+  z-index: 3;
+  right: 4px;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 100px;
+  background: rgb(255 255 255 / .95);
+  box-shadow: 0 1px 3px rgb(104 80 64 / .22);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  color: #087f86;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(10px);
+}
+.label i { width: 8px; height: 8px; border-radius: 50%; }
+[data-ready='1'] > .label {
+  opacity: 1;
+  transform: none;
+  transition: opacity .35s ease, transform .5s cubic-bezier(.2, .85, .25, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float, .stack, .plate, .label { transition: none !important; }
+  .bob { animation: none; }
+}

@@ -1,0 +1,211 @@
+/* つくったものの海。大きさと場所は seaPlan.ts が決めて、style で渡す */
+
+.frame { container-type: inline-size; }
+/* 高さは stageOf() と同じ式。読みこむ前から場所をとっておく */
+.stage {
+  --look: 0;
+  position: relative;
+  height: calc(236px + 33.134cqw);
+  overflow: hidden;
+  border-radius: 32px;
+  background: #e6f4f6;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@container (max-width: 699.98px) {
+  .stage { height: calc(128px + min(798px, 166.25cqw)); border-radius: 24px; }
+}
+
+/* ---- うしろの景色 ---- */
+.view { position: absolute; inset: 0; background: linear-gradient(#d3ecf4, #f4faf6 62%); }
+.water {
+  position: absolute;
+  inset: 0 0 0;
+  background: linear-gradient(#d3ecee 0, #bfe3ea 90px, #a9d8e3 100%);
+}
+.shore {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  transform: translateX(calc(-50% + var(--look) * -7px));
+  transition: transform .5s ease-out;
+}
+.sun {
+  position: absolute;
+  right: 4%;
+  top: 22px;
+  width: 112px;
+  aspect-ratio: 1;
+  background: url('/hako/sun.webp') center / contain;
+  animation: turn 90s linear infinite;
+}
+.cloud {
+  position: absolute;
+  width: 128px;
+  aspect-ratio: 16 / 9;
+  background: url('/hako/cloud.webp') center / contain no-repeat;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.cloud:nth-of-type(2) { left: 3%; top: 44px; }
+.cloud:nth-of-type(3) { left: 37%; top: 26px; width: 104px; animation-duration: 34s; animation-delay: -12s; }
+.cloud:nth-of-type(4) { left: 73%; top: 74px; width: 92px; animation-duration: 30s; animation-delay: -20s; }
+@keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(26px); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.stage[data-show='live'] .canvas { opacity: 1; }
+.still {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity .3s ease;
+  /* 影のはしを、海になじませる */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 88%, transparent);
+}
+.stage[data-zone] .still:not([data-on]) { opacity: .55; }
+
+/* ---- 分類の名前 ---- */
+.tag {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%) translateY(10px) scale(.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .25s ease;
+}
+.tag > * {
+  display: block;
+  padding: 9px 24px 10px;
+  border-radius: 100px;
+  background: rgb(26 64 73 / .93);
+  box-shadow: 0 8px 20px -6px rgb(20 56 64 / .5);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .1em;
+  white-space: nowrap;
+  color: #fff;
+}
+.tag[data-on] {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity .18s ease, transform .5s cubic-bezier(.3, 1.7, .5, 1);
+}
+.tag button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* カーソルのない端末と、絵で見せるときは、名前を出しておく */
+@media (hover: none) {
+  .stage:not([data-zone]) .tag { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(.88); }
+  .tag[data-on] { pointer-events: auto; }
+}
+.stage[data-show='still'] .tag { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.stage[data-work] .tag { opacity: 0; }
+
+/* ---- 作品 ---- */
+.link {
+  position: absolute;
+  z-index: 4;
+  --open-y: 296px;
+  color: #243033;
+  border-radius: 24px;
+  transition-property: left, top, width, height, opacity, visibility;
+  transition-duration: .62s;
+  transition-timing-function: cubic-bezier(.25, 1.25, .45, 1);
+}
+.link[data-state='in'] {
+  opacity: 0;
+  visibility: hidden;
+  transition-duration: .34s, .34s, .34s, .34s, .2s, 0s;
+  transition-timing-function: ease-in;
+  transition-delay: 0s, 0s, 0s, 0s, .12s, .34s;
+}
+.link[data-state='out'] { transition-delay: calc(var(--j) * 75ms); }
+.link[data-state='open'] { z-index: 5; transition-timing-function: cubic-bezier(.2, .85, .25, 1); }
+.link[data-state='dock'] { z-index: 6; opacity: .82; transition-timing-function: cubic-bezier(.2, .85, .25, 1); }
+.link:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+
+/* 潮にのって、ぽんと飛び出す */
+.link[data-state='out'] > :first-child { transition: transform .75s cubic-bezier(.3, 1.6, .5, 1) calc(var(--j) * 75ms), top .62s ease; }
+.link[data-state='in'] > :first-child { transition: transform .34s ease-in; }
+
+.label {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 4px;
+  transform: translateX(-50%);
+  padding: 3px 13px 4px;
+  border-radius: 100px;
+  background: #fffdf8;
+  box-shadow: 0 3px 8px -2px rgb(28 70 80 / .4);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 19px;
+  white-space: nowrap;
+  transition: opacity .25s ease .2s;
+}
+.link:is([data-state='in'], [data-state='open'], [data-state='dock']) .label { opacity: 0; transition: opacity .12s ease; }
+
+.card {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 12px;
+  width: min(100% - 20px, 336px);
+  padding: 11px 18px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 18px;
+  background: #fffdf8;
+  box-shadow: 0 12px 26px -12px rgb(28 70 80 / .55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px) scale(.94);
+  transition: opacity .15s ease, transform .2s ease, visibility 0s .2s;
+}
+.link[data-on] .card {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity .3s ease .12s, transform .5s cubic-bezier(.3, 1.4, .5, 1) .12s, visibility 0s;
+}
+.category { font-size: 11px; font-weight: 700; line-height: 17px; letter-spacing: .1em; color: #087f86; }
+.title { font-size: 18px; font-weight: 600; line-height: 26px; }
+.description { font-size: 13px; line-height: 1.6; text-wrap: balance; word-break: auto-phrase; color: #4c585b; }
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: #087f86;
+}
+
+@container (max-width: 699.98px) {
+  .tag > * { padding: 7px 18px 8px; font-size: 16px; }
+  .label { font-size: 11px; padding-inline: 10px; }
+  .sun { right: 14px; top: 14px; width: 72px; }
+  .cloud { width: 78px; }
+  .cloud:nth-of-type(2) { left: 5%; top: 26px; }
+  .cloud:nth-of-type(3) { left: 40%; top: 14px; width: 62px; }
+  .cloud:nth-of-type(4) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * { transition: none !important; animation: none !important; }
+}

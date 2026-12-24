@@ -75,6 +75,11 @@ export const works: WorkItem[] = [
     href: 'https://shinsouku.natomi.work/',
     external: true,
     ratio: 1600 / 1000,
+    layers: {
+      top: '全景',
+      mid: { label: '熱水噴出孔', src: '/works/shinsouku/view-vent.jpg' },
+      bottom: { label: '観測基地', src: '/works/shinsouku/view-station.jpg' },
+    },
   },
   {
     id: 'hakoniwa',
@@ -86,6 +91,11 @@ export const works: WorkItem[] = [
     href: 'https://hakoniwa.natomi.work/',
     external: true,
     ratio: 1600 / 1000,
+    layers: {
+      top: '太陽系全景',
+      mid: { label: '土星と環', src: '/works/hakoniwa/view-saturn.jpg' },
+      bottom: { label: '地球と月', src: '/works/hakoniwa/view-earth.jpg' },
+    },
   },
   {
     id: 'punien',
@@ -97,6 +107,11 @@ export const works: WorkItem[] = [
     href: 'https://punien.natomi.work/',
     external: true,
     ratio: 1600 / 1000,
+    layers: {
+      top: 'どうぶつ',
+      mid: { label: 'ミックス', src: '/works/punien/view-mix.jpg' },
+      bottom: { label: 'おさんぽ', src: '/works/punien/view-walk.jpg' },
+    },
   },
 ];
 
